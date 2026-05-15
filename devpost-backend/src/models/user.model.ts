@@ -10,6 +10,7 @@ type UserDocument = Document & {
     email: string 
     password: string 
 } & IUserMethods
+
 const userSchema = new mongoose.Schema({
     firstname: {
         type: String,
@@ -65,7 +66,10 @@ userSchema.methods.isValidPassword = async function (password){
         throw new Error(`password comparison failed`)
     }
 }
+
 userSchema.methods.generateAccessToken = async function(){
+    console.log(this._id);
+    
     return jwt.sign({
         _id: this._id
     },
