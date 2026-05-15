@@ -12,5 +12,16 @@ export const UserSchema = z.object({
     gender: z.enum(['male', 'female', 'others']).optional(),
 
 })
+export const SignupSchema = z.object({
+    firstname: z.string().min(6),
+    lastname: z.string().optional(),
+    email: z.string().email(),
+    password: z.string().min(8),
+})
+export const LoginSchema = z.object({
+    email: z.string().email(),
+    password: z.string().min(8),
+
+})
 
 export type User = z.infer<typeof UserSchema>
